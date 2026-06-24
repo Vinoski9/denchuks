@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Customers — Denchuks Admin</title>
+  <link rel="stylesheet" href="../css/admin.css" />
+  <style>
+    /* ── BRAND VARIABLES ── */
+    :root {
+      --color-bg: #ffffff;
+      --color-bg-soft: #f5f5f5;
+      --color-bg-card: #ffffff;
+      --color-text: #0a0a0a;
+      --color-text-muted: #666666;
+      --color-text-subtle: #999999;
+      --color-border: #e8e6e0;
+      --color-amber: #D97B2A;
+      --color-amber-light: #F0A050;
+      --color-amber-dim: #f5e6d3;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-full: 9999px;
+      --transition: 0.2s ease;
+      --nav-height: 64px;
+      --sidebar-width: 240px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', -apple-system, sans-serif;
+      background: var(--color-bg-soft);
+      color: var(--color-text);
+      min-height: 100vh;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* ── NAVBAR ── */
+    .admin-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: var(--nav-height);
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .admin-nav__logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-amber);
+      letter-spacing: -0.5px;
+    }
+
+    .admin-nav__logo span {
+      font-weight: 400;
+      color: var(--color-text-muted);
+      font-size: 0.7rem;
+      margin-left: 4px;
+    }
+
+    .admin-nav__right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .admin-nav__user {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .btn-signout {
+      background: none;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 0.35rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      transition: all var(--transition);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-signout:hover {
+      border-color: #dc2626;
+      color: #dc2626;
+      background: #fef2f2;
+    }
+
+    /* ── LAYOUT ── */
+    .admin-layout {
+      display: flex;
+      min-height: calc(100vh - var(--nav-height));
+    }
+
+    /* ── SIDEBAR ── */
+    .admin-sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background: var(--color-bg);
+      border-right: 1px solid var(--color-border);
+      padding: 1.5rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - var(--nav-height));
+      position: sticky;
+      top: var(--nav-height);
+      overflow-y: auto;
+    }
+
+    .admin-sidebar__section {
+      padding: 0 0.75rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      opacity: 0.6;
+    }
+
+    .admin-sidebar__item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      transition: all var(--transition);
+      border-radius: var(--radius-sm);
+      margin: 1px 0;
+    }
+
+    .admin-sidebar__item:hover {
+      background: var(--color-amber-dim);
+      color: var(--color-text);
+    }
+
+    .admin-sidebar__item.active {
+      background: var(--color-amber-dim);
+      color: var(--color-amber);
+      font-weight: 600;
+    }
+
+    .admin-sidebar__item .material-symbols-outlined {
+      font-size: 1.2rem;
+    }
+
+    .admin-sidebar__divider {
+      height: 1px;
+      background: var(--color-border);
+      margin: 0.75rem 0.75rem;
+    }
+
+    .admin-sidebar__bottom {
+      margin-top: auto;
+      padding: 1rem 0.75rem 0;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .admin-sidebar__user {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ── MAIN ── */
+    .admin-main {
+      flex: 1;
+      padding: 2rem 2.5rem;
+      overflow-y: auto;
+      max-width: 1400px;
+    }
+
+    .page-heading {
+      margin-bottom: 2rem;
+    }
+
+    .page-heading h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.2rem;
+    }
+
+    .page-heading p {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    .page-heading .customer-count {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ── CUSTOMER CARD ── */
+    .customer-card {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.6rem;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .customer-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-amber);
+    }
+
+    .customer-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--color-amber-dim);
+      border: 2px solid var(--color-amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--color-amber);
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+
+    .customer-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .customer-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-text);
+      margin-bottom: 2px;
+    }
+
+    .customer-email {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .customer-phone {
+      font-size: 0.78rem;
+      color: var(--color-text-subtle);
+      margin-top: 1px;
+    }
+
+    .customer-meta {
+      font-size: 0.75rem;
+      color: var(--color-text-subtle);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .loading-text {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      padding: 1.5rem 0;
+      text-align: center;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--color-text-muted);
+    }
+
+    .empty-state .material-symbols-outlined {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 1rem;
+      opacity: 0.4;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .admin-sidebar {
+        position: fixed;
+        left: 0;
+        top: var(--nav-height);
+        height: calc(100vh - var(--nav-height));
+        width: 220px;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        z-index: 99;
+        border-right: 1px solid var(--color-border);
+        box-shadow: var(--shadow-md);
+      }
+
+      .admin-sidebar.open {
+        transform: translateX(0);
+      }
+
+      .admin-main {
+        padding: 1rem;
+      }
+
+      .admin-nav {
+        padding: 0 1rem;
+      }
+
+      .customer-card {
+        flex-wrap: wrap;
+      }
+
+      .customer-meta {
+        text-align: left;
+        width: 100%;
+        margin-left: 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="admin-nav">
+  <p class="admin-nav__logo">Denchuks <span>Admin</span></p>
+  <div class="admin-nav__right">
+    <span class="admin-nav__user" id="admin-user-email">admin@denchuks.com</span>
+    <button class="btn-signout" id="admin-signout-btn">Sign Out</button>
+  </div>
+</nav>
+
+<!-- ── LAYOUT ── -->
+<div class="admin-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <p class="admin-sidebar__section">Main Menu</p>
+    <div class="admin-sidebar__item" onclick="location.href='index.html'">
+      <span class="material-symbols-outlined">dashboard</span> Overview
+    </div>
+    <div class="admin-sidebar__item" onclick="location.href='products.html'">
+      <span class="material-symbols-outlined">inventory_2</span> Products
+    </div>
+    <div class="admin-sidebar__item" onclick="location.href='orders.html'">
+      <span class="material-symbols-outlined">receipt_long</span> Orders
+    </div>
+    <div class="admin-sidebar__item active" onclick="location.href='customers.html'">
+      <span class="material-symbols-outlined">group</span> Customers
+    </div>
+    <div class="admin-sidebar__divider"></div>
+    <div class="admin-sidebar__item" onclick="location.href='settings.html'">
+      <span class="material-symbols-outlined">settings</span> Settings
+    </div>
+    <div class="admin-sidebar__bottom">
+      <p class="admin-sidebar__user">Denchuks v1.0</p>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="admin-main">
+
+    <div class="page-heading">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <h1>Customers</h1>
+          <p>View all registered customers</p>
+          <p class="customer-count" id="customer-count">Loading...</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="customers-list">
+      <p class="loading-text">Loading customers...</p>
+    </div>
+
+  </main>
+</div>
+
+<script type="module">
+  import { db, auth } from '../js/firebase.js';
+  import { collection, getDocs } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+  import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+
+  const ADMIN_UID = 'cUteyjPL1ITcaRQLM1RwQ5zLzGO2';
+
+  onAuthStateChanged(auth, (user) => {
+    if (!user || user.uid !== ADMIN_UID) { window.location.href = 'login.html'; }
+    else { loadCustomers(); }
+  });
+
+  document.getElementById('admin-signout-btn').addEventListener('click', () => signOut(auth).then(() => window.location.href = 'login.html'));
+
+  function getInitials(name, email) {
+    if (name) {
+      const parts = name.trim().split(' ');
+      return parts.length >= 2 ? parts[0][0] + parts[1][0] : parts[0].slice(0, 2);
+    }
+    return (email || '?').slice(0, 2).toUpperCase();
+  }
+
+  function formatDate(s) {
+    if (!s) return '';
+    return new Date(s).toLocaleDateString('en-NG', { year: 'numeric', month: 'short', day: 'numeric' });
+  }
+
+  async function loadCustomers() {
+    const list = document.getElementById('customers-list');
+    try {
+      const snap = await getDocs(collection(db, 'users'));
+      const users = [];
+      snap.forEach(d => users.push({ id: d.id, ...d.data() }));
+
+      document.getElementById('customer-count').textContent = `${users.length} registered customer${users.length !== 1 ? 's' : ''}`;
+
+      if (users.length === 0) {
+        list.innerHTML = `<div class="empty-state"><span class="material-symbols-outlined">group</span><p>No customers yet.</p></div>`;
+        return;
+      }
+
+      list.innerHTML = users.map(u => `
+        <div class="customer-card">
+          <div class="customer-avatar">${getInitials(u.name, u.email)}</div>
+          <div class="customer-info">
+            <p class="customer-name">${u.name || 'Unknown'}</p>
+            <p class="customer-email">${u.email || u.id}</p>
+            ${u.phone ? `<p class="customer-phone">${u.phone}</p>` : ''}
+          </div>
+          <div class="customer-meta">
+            ${u.createdAt ? `Joined ${formatDate(u.createdAt)}` : ''}
+          </div>
+        </div>
+      `).join('');
+    } catch {
+      list.innerHTML = '<p class="loading-text">Failed to load customers.</p>';
+    }
+  }
+</script>
+</body>
+</html>

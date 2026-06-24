@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Dashboard — Denchuks Admin</title>
+  <link rel="stylesheet" href="../css/admin.css" />
+  <style>
+    /* ── DASHBOARD-SPECIFIC OVERRIDES ── */
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .stat-card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      transform: translateY(-2px);
+    }
+
+    .stat-card .material-symbols-outlined {
+      font-size: 2rem;
+      color: var(--color-amber);
+      background: var(--color-amber-dim);
+      padding: 0.5rem;
+      border-radius: 12px;
+    }
+
+    .stat-card__label {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .stat-card__value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    .admin-section-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 1.5rem 0 1rem;
+    }
+
+    .low-stock-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 1rem;
+      background: #fef9e7;
+      border: 1px solid #f59e0b;
+      border-radius: 10px;
+      margin-bottom: 0.4rem;
+      font-size: 0.85rem;
+    }
+
+    .low-stock-item__count {
+      font-weight: 700;
+      color: #dc2626;
+    }
+
+    .loading-text {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      padding: 1rem 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="admin-nav">
+  <p class="admin-nav__logo">Denchuks <span>Admin</span></p>
+  <div class="admin-nav__right">
+    <span class="admin-nav__user" id="admin-user-email">admin@denchuks.com</span>
+    <button class="btn-signout" id="admin-signout-btn">Sign Out</button>
+  </div>
+</nav>
+
+<!-- ── LAYOUT ── -->
+<div class="admin-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <p class="admin-sidebar__section">Main Menu</p>
+    <div class="admin-sidebar__item active" data-tab="overview">
+      <span class="material-symbols-outlined">dashboard</span> Overview
+    </div>
+    <div class="admin-sidebar__item" data-tab="products">
+      <span class="material-symbols-outlined">inventory_2</span> Products
+    </div>
+    <div class="admin-sidebar__item" data-tab="orders">
+      <span class="material-symbols-outlined">receipt_long</span> Orders
+    </div>
+    <div class="admin-sidebar__item" data-tab="customers">
+      <span class="material-symbols-outlined">group</span> Customers
+    </div>
+    <div class="admin-sidebar__divider"></div>
+    <div class="admin-sidebar__item" data-tab="settings">
+      <span class="material-symbols-outlined">settings</span> Settings
+    </div>
+    <div class="admin-sidebar__bottom">
+      <p class="admin-sidebar__user">Denchuks v1.0</p>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="admin-main">
+
+    <!-- ── OVERVIEW TAB ── -->
+    <div class="admin-tab active" id="tab-overview">
+      <h2 class="admin-tab__title">Overview</h2>
+      <p class="admin-tab__sub">A quick snapshot of your store performance</p>
+
+      <div class="admin-stats">
+        <div class="stat-card">
+          <span class="material-symbols-outlined">inventory_2</span>
+          <div>
+            <p class="stat-card__label">Total Products</p>
+            <p class="stat-card__value" id="stat-products">—</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="material-symbols-outlined">receipt_long</span>
+          <div>
+            <p class="stat-card__label">Total Orders</p>
+            <p class="stat-card__value" id="stat-orders">—</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="material-symbols-outlined">pending</span>
+          <div>
+            <p class="stat-card__label">Pending Orders</p>
+            <p class="stat-card__value" id="stat-pending">—</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="material-symbols-outlined">payments</span>
+          <div>
+            <p class="stat-card__label">Total Revenue</p>
+            <p class="stat-card__value" id="stat-revenue">—</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="admin-section-title">Low Stock Alert</h3>
+      <div id="low-stock-list">
+        <p class="loading-text">Loading...</p>
+      </div>
+    </div>
+
+    <!-- ── PRODUCTS TAB ── -->
+    <div class="admin-tab" id="tab-products">
+      <div class="admin-tab__header">
+        <h2 class="admin-tab__title">Products</h2>
+        <button class="btn btn--primary btn--sm" id="add-product-btn">
+          <span class="material-symbols-outlined" style="font-size:1rem;">add</span> Add Product
+        </button>
+      </div>
+
+      <div class="admin-form-card" id="product-form-card" style="display:none;">
+        <h3 id="product-form-title">Add Product</h3>
+        <div class="admin-form-grid">
+          <div class="form-group">
+            <label>Product Name *</label>
+            <input type="text" id="pf-name" placeholder="e.g. Classic School Backpack" />
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="pf-category">
+              <option value="">Select category</option>
+              <option value="school">School Bags</option>
+              <option value="travel">Travel Bags</option>
+              <option value="everyday">Everyday Bags</option>
+              <option value="business">Business Bags</option>
+              <option value="mini">Mini Bags</option>
+              <option value="sports">Sports & Gym</option>
+              <option value="fashion">Fashion Bags</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Price (₦) *</label>
+            <input type="number" id="pf-price" placeholder="e.g. 15000" />
+          </div>
+          <div class="form-group">
+            <label>Original Price (₦)</label>
+            <input type="number" id="pf-original-price" placeholder="e.g. 18000" />
+          </div>
+          <div class="form-group">
+            <label>Stock Quantity *</label>
+            <input type="number" id="pf-stock" placeholder="e.g. 10" />
+          </div>
+          <div class="form-group">
+            <label>Rating (0-5)</label>
+            <input type="number" id="pf-rating" placeholder="e.g. 4.5" min="0" max="5" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label>Review Count</label>
+            <input type="number" id="pf-reviews" placeholder="e.g. 23" />
+          </div>
+          <div class="form-group admin-form-grid__full">
+            <label>Description</label>
+            <textarea id="pf-description" placeholder="Describe the product..."></textarea>
+          </div>
+          <div class="form-group admin-form-grid__full">
+            <label>Images</label>
+            <div class="image-upload-area" id="image-upload-area">
+              <span class="material-symbols-outlined">upload</span>
+              <p>Drag & drop images or <label for="image-input" class="image-upload-link">browse</label></p>
+              <input type="file" id="image-input" accept="image/*" multiple style="display:none" />
+            </div>
+            <div class="image-preview-grid" id="image-preview-grid"></div>
+          </div>
+          <div class="form-group admin-form-grid__full">
+            <label>Available Colors (comma separated)</label>
+            <input type="text" id="pf-colors" placeholder="e.g. Black, Red, Navy Blue, Brown" />
+          </div>
+          <div class="form-group admin-form-grid__full">
+            <div class="admin-checkboxes">
+              <label class="checkbox-label">
+                <input type="checkbox" id="pf-customizable" /> Customizable
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="pf-isnew" /> Mark as New
+              </label>
+            </div>
+          </div>
+        </div>
+        <p class="form-msg" id="product-form-msg"></p>
+        <div class="form-actions">
+          <button class="btn btn--outline btn--sm" id="cancel-product-btn">Cancel</button>
+          <button class="btn btn--primary btn--sm" id="save-product-btn">Save Product</button>
+        </div>
+      </div>
+
+      <div id="products-list">
+        <p class="loading-text">Loading products...</p>
+      </div>
+    </div>
+
+    <!-- ── ORDERS TAB ── -->
+    <div class="admin-tab" id="tab-orders">
+      <div class="admin-tab__header">
+        <h2 class="admin-tab__title">Orders</h2>
+        <span style="font-size:0.85rem;color:var(--color-text-muted);" id="orders-count"></span>
+      </div>
+      <div id="orders-list">
+        <p class="loading-text">Loading orders...</p>
+      </div>
+    </div>
+
+    <!-- ── CUSTOMERS TAB ── -->
+    <div class="admin-tab" id="tab-customers">
+      <h2 class="admin-tab__title">Customers</h2>
+      <p class="admin-tab__sub" id="customers-count">Loading...</p>
+      <div id="customers-list">
+        <p class="loading-text">Loading customers...</p>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS TAB ── -->
+    <div class="admin-tab" id="tab-settings">
+      <h2 class="admin-tab__title">WhatsApp Settings</h2>
+      <p class="admin-tab__sub">Manage WhatsApp numbers for different roles</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.5rem;">
+        <div class="wa-number-card"><span class="material-symbols-outlined">support_agent</span> Customer Care: <strong id="wa-display-customer-care">—</strong></div>
+        <div class="wa-number-card"><span class="material-symbols-outlined">payments</span> Payment: <strong id="wa-display-payment">—</strong></div>
+        <div class="wa-number-card"><span class="material-symbols-outlined">local_shipping</span> Logistics: <strong id="wa-display-logistics">—</strong></div>
+        <div class="wa-number-card"><span class="material-symbols-outlined">admin_panel_settings</span> Admin: <strong id="wa-display-admin">—</strong></div>
+      </div>
+
+      <div class="admin-form-card">
+        <div class="admin-form-grid">
+          <div class="form-group">
+            <label>Customer Care</label>
+            <input type="tel" id="wa-customer-care" placeholder="e.g. 2348000000000" />
+            <small>General inquiries</small>
+          </div>
+          <div class="form-group">
+            <label>Payment Confirmation</label>
+            <input type="tel" id="wa-payment" placeholder="e.g. 2348000000000" />
+            <small>Payment links & confirmations</small>
+          </div>
+          <div class="form-group">
+            <label>Logistics</label>
+            <input type="tel" id="wa-logistics" placeholder="e.g. 2348000000000" />
+            <small>Pickup & delivery</small>
+          </div>
+          <div class="form-group">
+            <label>Admin</label>
+            <input type="tel" id="wa-admin" placeholder="e.g. 2348000000000" />
+            <small>Escalations & oversight</small>
+          </div>
+        </div>
+        <p class="form-msg" id="wa-settings-msg"></p>
+        <div class="form-actions">
+          <button class="btn btn--primary" id="save-wa-settings">Save Settings</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script type="module" src="../js/admin.js"></script>
+</body>
+</html>

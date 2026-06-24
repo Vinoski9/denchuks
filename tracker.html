@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />  <title>Track Order — Denchuks Global Enterprise</title>
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/catalog.css" />
+  <link rel="stylesheet" href="../css/tracker.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+</head>
+<body>
+
+  <!-- ── ANNOUNCEMENT BAR ── -->
+  <div class="announcement-bar">
+    🚚 Free delivery nationwide on all orders of <strong>₦200,000</strong> and above
+  </div>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <div class="navbar__logo">
+    <a href="../index.html">Denchuks</a>
+  </div>
+  <ul class="navbar__links">
+  <li><a href="catalog.html">Shop</a></li>
+<li><a href="tracker.html">Track Order</a></li>
+<li><a href="cart.html" class="navbar__cart">
+      <span class="material-symbols-outlined">shopping_cart</span>
+      <span id="cart-count">0</span>
+    </a></li>
+  </ul>
+  <div class="navbar__right">
+  <div class="navbar__user" id="navbar-user">
+  <button class="btn btn--outline btn--sm" id="open-signin-btn">Sign In</button>
+</div>
+    
+    <button class="navbar__hamburger" id="hamburger-btn">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── SIDE NAV ── -->
+<div class="sidenav-overlay" id="sidenav-overlay"></div>
+<div class="sidenav" id="sidenav">
+  <div class="sidenav__header">
+    <span class="sidenav__logo">Denchuks</span>
+    <button class="sidenav__close" id="sidenav-close">✕</button>
+  </div>
+  <p class="sidenav__tagline">From Identity to Impact</p>
+  <ul class="sidenav__links">
+    <li><a href="catalog.html"><span class="material-symbols-outlined">storefront</span> Shop</a></li>
+    <li><a href="cart.html"><span class="material-symbols-outlined">shopping_cart</span> Cart <span class="sidenav__cart-count" id="sidenav-cart-count">0</span></a></li>
+    <li><a href="tracker.html"><span class="material-symbols-outlined">package_2</span> Track Order</a></li>
+    <li class="sidenav__signed-in-only" style="display:none;"><a href="orders.html"><span class="material-symbols-outlined">receipt_long</span> My Orders</a></li>
+    <li class="sidenav__signed-in-only" style="display:none;"><a href="settings.html"><span class="material-symbols-outlined">settings</span> Settings</a></li>
+  </ul>
+  <div class="sidenav__divider"></div>
+  <div class="sidenav__auth" id="sidenav-auth">
+    <button class="btn btn--primary sidenav__signin-btn" id="sidenav-signin-btn">Sign In</button>
+  </div>
+  <div class="sidenav__divider"></div>
+  <div class="sidenav__theme">
+    <span>Theme</span>
+    <button id="sidenav-theme-toggle" class="navbar__theme-btn">
+      <span class="material-symbols-outlined">dark_mode</span>
+    </button>
+  </div>
+  <div class="sidenav__socials">
+    <a href="https://wa.me/2348000000000" target="_blank" class="sidenav__social-btn">WhatsApp</a>
+    <a href="#" class="sidenav__social-btn">Instagram</a>
+  </div>
+  <p class="sidenav__footer-note">&copy; 2025 Denchuks Global Enterprise</p>
+</div>
+
+<!-- ── MODAL OVERLAY ── -->
+<div class="modal-overlay" id="modal-overlay"></div>
+
+<!-- SIGN IN MODAL -->
+<div class="modal" id="signin-modal">
+  <div class="modal__header">
+    <h2>Sign In</h2>
+    <button class="modal__close" id="close-signin">✕</button>
+  </div>
+  <div class="form-group">
+    <label>Email Address</label>
+    <input type="email" id="signin-email" placeholder="your@email.com" />
+  </div>
+  <div class="form-group">
+    <label>Password</label>
+    <input type="password" id="signin-password" placeholder="Your password" />
+  </div>
+  <p class="modal__error" id="signin-error"></p>
+  <button class="btn btn--primary modal__submit" id="signin-btn">Sign In</button>
+  <p class="modal__switch"><a href="#" id="forgot-password-link">Forgot Password?</a></p>
+  <p class="modal__switch">Don't have an account? <a href="#" id="go-to-signup">Sign Up</a></p>
+</div>
+
+<!-- SIGN UP MODAL -->
+<div class="modal" id="signup-modal">
+  <div class="modal__header">
+    <h2>Create Account</h2>
+    <button class="modal__close" id="close-signup">✕</button>
+  </div>
+  <div class="form-group">
+    <label>Full Name</label>
+    <input type="text" id="signup-name" placeholder="Your full name" />
+  </div>
+  <div class="form-group">
+    <label>Email Address</label>
+    <input type="email" id="signup-email" placeholder="your@email.com" />
+  </div>
+  <div class="form-group">
+    <label>Phone Number</label>
+    <input type="tel" id="signup-phone" placeholder="e.g. 08012345678" />
+  </div>
+  <div class="form-group">
+    <label>Password</label>
+    <input type="password" id="signup-password" placeholder="Create a password" />
+  </div>
+  <p class="modal__error" id="signup-error"></p>
+  <button class="btn btn--primary modal__submit" id="signup-btn">Create Account</button>
+  <p class="modal__switch">Already have an account? <a href="#" id="go-to-signin">Sign In</a></p>
+</div>
+
+<!-- FORGOT PASSWORD MODAL -->
+<div class="modal" id="forgot-modal">
+  <div class="modal__header">
+    <h2>Reset Password</h2>
+    <button class="modal__close" id="close-forgot">✕</button>
+  </div>
+  <p class="modal__desc">Enter your email and we'll send you a reset link.</p>
+  <div class="form-group">
+    <label>Email Address</label>
+    <input type="email" id="forgot-email" placeholder="your@email.com" />
+  </div>
+  <p class="modal__error" id="forgot-error"></p>
+  <p class="modal__success" id="forgot-success"></p>
+  <button class="btn btn--primary modal__submit" id="forgot-btn">Send Reset Link</button>
+  <p class="modal__switch">Remember it? <a href="#" id="go-to-signin-from-forgot">Sign In</a></p>
+</div>
+
+  <!-- ── PAGE HEADER ── -->
+  <section class="page-header">
+    <h1>Track Your Order</h1>
+    <p>Enter your Order ID to check your delivery status</p>
+  </section>
+
+  <!-- ── TRACKER SEARCH ── -->
+  <section class="tracker-section">
+
+    <div class="tracker__search-box">
+      <h2>Enter Order ID</h2>
+      <p>Your Order ID was provided on your receipt after checkout. It looks like <strong>DCK-XXXXXX</strong>.</p>
+
+      <div class="tracker__input-row">
+        <input
+          type="text"
+          id="tracker-input"
+          class="search-input"
+          placeholder="e.g. DCK-L9FC14"
+          maxlength="12"
+        />
+        <button class="btn btn--primary" id="track-btn">Track</button>
+      </div>
+      <p class="tracker__error" id="tracker-error"></p>
+    </div>
+
+    <!-- RESULT AREA -->
+    <div class="tracker__result" id="tracker-result" style="display:none;">
+
+      <!-- STATUS TIMELINE -->
+      <div class="tracker__status-card">
+        <div class="tracker__order-meta">
+          <div>
+            <p class="tracker__label">Order ID</p>
+            <p class="tracker__value" id="result-order-id">—</p>
+          </div>
+          <div>
+            <p class="tracker__label">Date Placed</p>
+            <p class="tracker__value" id="result-date">—</p>
+          </div>
+          <div>
+            <p class="tracker__label">Current Status</p>
+            <span id="result-status-badge" class="status-badge status--pending">Pending</span>
+          </div>
+        </div>
+
+        <!-- PROGRESS TIMELINE -->
+        <div class="tracker__timeline">
+          <div class="timeline-step" id="tl-pending">
+            <div class="timeline-step__dot"></div>
+            <div class="timeline-step__content">
+              <p class="timeline-step__title">Order Placed</p>
+              <p class="timeline-step__note">Your order has been received</p>
+            </div>
+          </div>
+          <div class="timeline-step" id="tl-confirmed">
+            <div class="timeline-step__dot"></div>
+            <div class="timeline-step__content">
+              <p class="timeline-step__title">Order Confirmed</p>
+              <p class="timeline-step__note">Payment confirmed, preparing your order</p>
+            </div>
+          </div>
+          <div class="timeline-step" id="tl-processing">
+            <div class="timeline-step__dot"></div>
+            <div class="timeline-step__content">
+              <p class="timeline-step__title">Processing</p>
+              <p class="timeline-step__note">Your order is being packed</p>
+            </div>
+          </div>
+          <div class="timeline-step" id="tl-shipped">
+            <div class="timeline-step__dot"></div>
+            <div class="timeline-step__content">
+              <p class="timeline-step__title">Shipped</p>
+              <p class="timeline-step__note">Your order is on the way</p>
+            </div>
+          </div>
+          <div class="timeline-step" id="tl-delivered">
+            <div class="timeline-step__dot"></div>
+            <div class="timeline-step__content">
+              <p class="timeline-step__title">Delivered</p>
+              <p class="timeline-step__note">Your order has been delivered</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDER DETAILS -->
+      <div class="tracker__order-details">
+
+        <div class="tracker__detail-block">
+          <h4>Customer Details</h4>
+          <div id="result-customer"></div>
+        </div>
+
+        <div class="tracker__detail-block">
+          <h4>Items Ordered</h4>
+          <div id="result-items"></div>
+        </div>
+
+        <div class="tracker__detail-block">
+          <h4>Order Total</h4>
+          <p class="tracker__total" id="result-total">₦0</p>
+          <p class="receipt-note">Delivery fee confirmed on WhatsApp</p>
+        </div>
+
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="tracker__actions">
+  <a id="whatsapp-followup-btn" href="#" class="btn btn--primary" target="_blank">
+    Follow Up on WhatsApp
+  </a>
+  <a id="view-receipt-btn" href="#" class="btn btn--outline">View Receipt</a>
+  <button class="btn btn--outline" id="track-another-btn">Track Another Order</button>
+</div>
+
+    </div>
+
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <h3>Denchuks</h3>
+        <p>From identity to impact — one bag at a time.</p>
+      </div>
+      <div class="footer__links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="catalog.html">Shop</a></li>
+          <li><a href="tracker.html">Track Order</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer__contact">
+        <h4>Contact</h4>
+        <p>Orders & enquiries via WhatsApp</p>
+        <a href="https://wa.me/2348000000000" class="btn btn--outline btn--sm">Chat Us</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2025 Denchuks Global Enterprise. All rights reserved.</p>
+    </div>
+  </footer>
+
+<script type="module" src="../js/firebase.js"></script>
+<script type="module" src="../js/cart.js"></script>
+<script type="module" src="../js/ui.js"></script>
+<script type="module" src="../js/tracker.js"></script>
+</body>
+</html>

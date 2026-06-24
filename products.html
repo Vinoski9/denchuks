@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Products — Denchuks Admin</title>
+  <link rel="stylesheet" href="../css/admin.css" />
+  <style>
+    /* ── BRAND VARIABLES ── */
+    :root {
+      --color-bg: #ffffff;
+      --color-bg-soft: #f5f5f5;
+      --color-bg-card: #ffffff;
+      --color-text: #0a0a0a;
+      --color-text-muted: #666666;
+      --color-text-subtle: #999999;
+      --color-border: #e8e6e0;
+      --color-amber: #D97B2A;
+      --color-amber-light: #F0A050;
+      --color-amber-dim: #f5e6d3;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-full: 9999px;
+      --transition: 0.2s ease;
+      --nav-height: 64px;
+      --sidebar-width: 240px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', -apple-system, sans-serif;
+      background: var(--color-bg-soft);
+      color: var(--color-text);
+      min-height: 100vh;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* ── NAVBAR ── */
+    .admin-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: var(--nav-height);
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .admin-nav__logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-amber);
+      letter-spacing: -0.5px;
+    }
+
+    .admin-nav__logo span {
+      font-weight: 400;
+      color: var(--color-text-muted);
+      font-size: 0.7rem;
+      margin-left: 4px;
+    }
+
+    .admin-nav__right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .admin-nav__user {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .btn-signout {
+      background: none;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 0.35rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      transition: all var(--transition);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-signout:hover {
+      border-color: #dc2626;
+      color: #dc2626;
+      background: #fef2f2;
+    }
+
+    /* ── LAYOUT ── */
+    .admin-layout {
+      display: flex;
+      min-height: calc(100vh - var(--nav-height));
+    }
+
+    /* ── SIDEBAR ── */
+    .admin-sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background: var(--color-bg);
+      border-right: 1px solid var(--color-border);
+      padding: 1.5rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - var(--nav-height));
+      position: sticky;
+      top: var(--nav-height);
+      overflow-y: auto;
+    }
+
+    .admin-sidebar__section {
+      padding: 0 0.75rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      opacity: 0.6;
+    }
+
+    .admin-sidebar__item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      transition: all var(--transition);
+      border-radius: var(--radius-sm);
+      margin: 1px 0;
+    }
+
+    .admin-sidebar__item:hover {
+      background: var(--color-amber-dim);
+      color: var(--color-text);
+    }
+
+    .admin-sidebar__item.active {
+      background: var(--color-amber-dim);
+      color: var(--color-amber);
+      font-weight: 600;
+    }
+
+    .admin-sidebar__item .material-symbols-outlined {
+      font-size: 1.2rem;
+    }
+
+    .admin-sidebar__divider {
+      height: 1px;
+      background: var(--color-border);
+      margin: 0.75rem 0.75rem;
+    }
+
+    .admin-sidebar__bottom {
+      margin-top: auto;
+      padding: 1rem 0.75rem 0;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .admin-sidebar__user {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ── MAIN ── */
+    .admin-main {
+      flex: 1;
+      padding: 2rem 2.5rem;
+      overflow-y: auto;
+      max-width: 1400px;
+    }
+
+    /* ── PAGE HEADING ── */
+    .page-heading {
+      margin-bottom: 2rem;
+    }
+
+    .page-heading h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.2rem;
+    }
+
+    .page-heading p {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    .page-heading .product-count {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1.2rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      background: transparent;
+      color: var(--color-text);
+    }
+
+    .btn--primary {
+      background: var(--color-amber);
+      color: #fff;
+    }
+
+    .btn--primary:hover {
+      background: var(--color-amber-light);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(217,123,42,0.2);
+    }
+
+    .btn--outline {
+      border-color: var(--color-border);
+      color: var(--color-text-muted);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--color-amber);
+      color: var(--color-amber);
+    }
+
+    .btn--danger {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .btn--danger:hover {
+      background: #fecaca;
+    }
+
+    .btn--sm {
+      padding: 0.35rem 0.9rem;
+      font-size: 0.75rem;
+    }
+
+    /* ── TAB HEADER ── */
+    .tab-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* ── FORM CARD ── */
+    .form-card {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 1.5rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-grid__full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .form-group label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: var(--color-bg-soft);
+      color: var(--color-text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      transition: all var(--transition);
+      resize: none;
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--color-amber);
+      box-shadow: 0 0 0 3px rgba(217,123,42,0.12);
+    }
+
+    .form-group textarea {
+      height: 80px;
+    }
+
+    .form-group small {
+      font-size: 0.7rem;
+      color: var(--color-text-muted);
+      opacity: 0.7;
+    }
+
+    .form-msg {
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      min-height: 1.2em;
+      padding: 0.5rem 0;
+    }
+
+    .form-msg.success {
+      color: #16a34a;
+    }
+
+    .form-msg.error {
+      color: #dc2626;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: flex-end;
+      margin-top: 1.25rem;
+    }
+
+    .checkboxes {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      cursor: pointer;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      accent-color: var(--color-amber);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* ── IMAGE UPLOAD ── */
+    .image-upload-area {
+      border: 2px dashed var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      color: var(--color-text-muted);
+      background: var(--color-bg-soft);
+    }
+
+    .image-upload-area:hover {
+      border-color: var(--color-amber);
+      background: var(--color-amber-dim);
+    }
+
+    .image-upload-area .material-symbols-outlined {
+      font-size: 2rem;
+      color: var(--color-amber);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .image-upload-link {
+      color: var(--color-amber);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .image-preview-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .image-preview-item {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+    }
+
+    .image-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .image-preview-item__remove {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #dc2626;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 0.6rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── PRODUCT ROW ── */
+    .product-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1.25rem;
+      margin-bottom: 0.5rem;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .product-row:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .product-row__img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      background: var(--color-bg-soft);
+      flex-shrink: 0;
+    }
+
+    .product-row__info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .product-row__name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .product-row__meta {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+    }
+
+    .product-row__stock {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.15rem 0.7rem;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+    }
+
+    .product-row__stock.ok {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    .product-row__stock.low {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .product-row__actions {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .loading-text {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      padding: 1.5rem 0;
+      text-align: center;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .admin-sidebar {
+        position: fixed;
+        left: 0;
+        top: var(--nav-height);
+        height: calc(100vh - var(--nav-height));
+        width: 220px;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        z-index: 99;
+        border-right: 1px solid var(--color-border);
+        box-shadow: var(--shadow-md);
+      }
+
+      .admin-sidebar.open {
+        transform: translateX(0);
+      }
+
+      .admin-main {
+        padding: 1rem;
+      }
+
+      .admin-nav {
+        padding: 0 1rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-row {
+        flex-wrap: wrap;
+      }
+
+      .product-row__img {
+        width: 60px;
+        height: 60px;
+      }
+
+      .product-row__actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="admin-nav">
+  <p class="admin-nav__logo">Denchuks <span>Admin</span></p>
+  <div class="admin-nav__right">
+    <span class="admin-nav__user" id="admin-user-email">admin@denchuks.com</span>
+    <button class="btn-signout" id="admin-signout-btn">Sign Out</button>
+  </div>
+</nav>
+
+<!-- ── LAYOUT ── -->
+<div class="admin-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <p class="admin-sidebar__section">Main Menu</p>
+    <div class="admin-sidebar__item" onclick="location.href='index.html'">
+      <span class="material-symbols-outlined">dashboard</span> Overview
+    </div>
+    <div class="admin-sidebar__item active" onclick="location.href='products.html'">
+      <span class="material-symbols-outlined">inventory_2</span> Products
+    </div>
+    <div class="admin-sidebar__item" onclick="location.href='orders.html'">
+      <span class="material-symbols-outlined">receipt_long</span> Orders
+    </div>
+    <div class="admin-sidebar__item" onclick="location.href='customers.html'">
+      <span class="material-symbols-outlined">group</span> Customers
+    </div>
+    <div class="admin-sidebar__divider"></div>
+    <div class="admin-sidebar__item" onclick="location.href='settings.html'">
+      <span class="material-symbols-outlined">settings</span> Settings
+    </div>
+    <div class="admin-sidebar__bottom">
+      <p class="admin-sidebar__user">Denchuks v1.0</p>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="admin-main">
+
+    <div class="page-heading">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <h1>Products</h1>
+          <p>Manage your product catalogue</p>
+          <p class="product-count" id="product-count">Loading...</p>
+        </div>
+        <button class="btn btn--primary btn--sm" id="add-product-btn">
+          <span class="material-symbols-outlined" style="font-size:1rem;">add</span> Add Product
+        </button>
+      </div>
+    </div>
+
+    <!-- PRODUCT FORM -->
+    <div class="form-card" id="product-form-card" style="display:none;">
+      <h3 id="product-form-title">Add Product</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Product Name *</label>
+          <input type="text" id="pf-name" placeholder="e.g. Classic School Backpack" />
+        </div>
+        <div class="form-group">
+          <label>Category *</label>
+          <select id="pf-category">
+            <option value="">Select category</option>
+            <option value="school">School Bags</option>
+            <option value="travel">Travel Bags</option>
+            <option value="everyday">Everyday Bags</option>
+            <option value="business">Business Bags</option>
+            <option value="mini">Mini Bags</option>
+            <option value="sports">Sports & Gym</option>
+            <option value="fashion">Fashion Bags</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Price (₦) *</label>
+          <input type="number" id="pf-price" placeholder="e.g. 15000" />
+        </div>
+        <div class="form-group">
+          <label>Original Price (₦)</label>
+          <input type="number" id="pf-original-price" placeholder="e.g. 18000" />
+        </div>
+        <div class="form-group">
+          <label>Stock Quantity *</label>
+          <input type="number" id="pf-stock" placeholder="e.g. 10" />
+        </div>
+        <div class="form-group">
+          <label>Rating (0-5)</label>
+          <input type="number" id="pf-rating" placeholder="e.g. 4.5" min="0" max="5" step="0.1" />
+        </div>
+        <div class="form-group">
+          <label>Review Count</label>
+          <input type="number" id="pf-reviews" placeholder="e.g. 23" />
+        </div>
+        <div class="form-group form-grid__full">
+          <label>Description</label>
+          <textarea id="pf-description" placeholder="Describe the product..."></textarea>
+        </div>
+        <div class="form-group form-grid__full">
+          <label>Images</label>
+          <div class="image-upload-area" id="image-upload-area">
+            <span class="material-symbols-outlined">upload</span>
+            <p>Drop images or <label for="image-input" class="image-upload-link">browse</label></p>
+            <input type="file" id="image-input" accept="image/*" multiple style="display:none" />
+          </div>
+          <div class="image-preview-grid" id="image-preview-grid"></div>
+        </div>
+        <div class="form-group form-grid__full">
+          <label>Available Colors (comma separated)</label>
+          <input type="text" id="pf-colors" placeholder="e.g. Black, Red, Navy Blue, Brown" />
+        </div>
+        <div class="form-group form-grid__full">
+          <div class="checkboxes">
+            <label class="checkbox-label">
+              <input type="checkbox" id="pf-customizable" /> Customizable
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="pf-isnew" /> Mark as New
+            </label>
+          </div>
+        </div>
+      </div>
+      <p class="form-msg" id="product-form-msg"></p>
+      <div class="form-actions">
+        <button class="btn btn--outline btn--sm" id="cancel-product-btn">Cancel</button>
+        <button class="btn btn--primary btn--sm" id="save-product-btn">Save Product</button>
+      </div>
+    </div>
+
+    <!-- PRODUCTS LIST -->
+    <div id="products-list">
+      <p class="loading-text">Loading products...</p>
+    </div>
+
+  </main>
+</div>
+
+<script type="module">
+  import { db, auth, cloudinaryConfig } from '../js/firebase.js';
+  import {
+    collection, getDocs, addDoc, updateDoc, deleteDoc, doc
+  } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+  import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+
+  const ADMIN_UID = 'cUteyjPL1ITcaRQLM1RwQ5zLzGO2';
+  let uploadedImages = [];
+  let editingProductId = null;
+
+  onAuthStateChanged(auth, (user) => {
+    if (!user || user.uid !== ADMIN_UID) { window.location.href = 'login.html'; }
+    else { loadProducts(); }
+  });
+
+  document.getElementById('admin-signout-btn').addEventListener('click', () => signOut(auth).then(() => window.location.href = 'login.html'));
+
+  function formatPrice(amount) {
+    return '₦' + Number(amount).toLocaleString('en-NG');
+  }
+
+  async function loadProducts() {
+    const list = document.getElementById('products-list');
+    const count = document.getElementById('product-count');
+    try {
+      const snapshot = await getDocs(collection(db, 'products'));
+      const products = [];
+      snapshot.forEach(d => products.push({ id: d.id, ...d.data() }));
+
+      count.textContent = `${products.length} product${products.length !== 1 ? 's' : ''}`;
+
+      if (products.length === 0) {
+        list.innerHTML = '<p class="loading-text">No products yet. Add your first product above.</p>';
+        return;
+      }
+
+      list.innerHTML = products.map(p => `
+        <div class="product-row">
+          <img src="${p.images?.[0] || p.image || ''}" class="product-row__img" onerror="this.style.display='none'" />
+          <div class="product-row__info">
+            <p class="product-row__name">${p.name}</p>
+            <p class="product-row__meta">${p.category} · ${formatPrice(p.price)}</p>
+          </div>
+          <span class="product-row__stock ${(p.stock || 0) <= 3 ? 'low' : 'ok'}">Stock: ${p.stock || 0}</span>
+          <div class="product-row__actions">
+            <button class="btn btn--outline btn--sm" onclick="editProduct('${p.id}')">Edit</button>
+            <button class="btn btn--danger btn--sm" onclick="deleteProduct('${p.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    } catch (err) {
+      console.error(err);
+      list.innerHTML = '<p class="loading-text">Failed to load products.</p>';
+    }
+  }
+
+  // ── ADD PRODUCT ──
+  document.getElementById('add-product-btn').addEventListener('click', () => {
+    editingProductId = null;
+    uploadedImages = [];
+    document.getElementById('product-form-title').textContent = 'Add Product';
+    document.getElementById('product-form-card').style.display = 'block';
+    document.getElementById('image-preview-grid').innerHTML = '';
+    document.getElementById('product-form-msg').textContent = '';
+    clearProductForm();
+  });
+
+  document.getElementById('cancel-product-btn').addEventListener('click', () => {
+    document.getElementById('product-form-card').style.display = 'none';
+    editingProductId = null;
+    uploadedImages = [];
+  });
+
+  function clearProductForm() {
+    ['pf-name', 'pf-price', 'pf-original-price', 'pf-stock', 'pf-rating', 'pf-reviews', 'pf-description', 'pf-colors'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('pf-category').value = '';
+    document.getElementById('pf-customizable').checked = false;
+    document.getElementById('pf-isnew').checked = false;
+    document.getElementById('image-preview-grid').innerHTML = '';
+    uploadedImages = [];
+  }
+
+  // ── IMAGE UPLOAD ──
+  const imageInput = document.getElementById('image-input');
+  const imageUploadArea = document.getElementById('image-upload-area');
+
+  imageUploadArea.addEventListener('click', () => imageInput.click());
+  imageUploadArea.addEventListener('dragover', (e) => { e.preventDefault(); imageUploadArea.style.borderColor = 'var(--color-amber)'; });
+  imageUploadArea.addEventListener('dragleave', () => { imageUploadArea.style.borderColor = ''; });
+  imageUploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    imageUploadArea.style.borderColor = '';
+    handleImageFiles(e.dataTransfer.files);
+  });
+  imageInput.addEventListener('change', () => handleImageFiles(imageInput.files));
+
+  function handleImageFiles(files) {
+    Array.from(files).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        uploadedImages.push({ file, preview: e.target.result, uploaded: false, url: null });
+        renderImagePreviews();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderImagePreviews() {
+    const grid = document.getElementById('image-preview-grid');
+    grid.innerHTML = uploadedImages.map((img, i) => `
+      <div class="image-preview-item">
+        <img src="${img.preview || img.url}" />
+        <button class="image-preview-item__remove" onclick="removeImage(${i})">✕</button>
+      </div>
+    `).join('');
+  }
+
+  window.removeImage = (index) => {
+    uploadedImages.splice(index, 1);
+    renderImagePreviews();
+  };
+
+  async function uploadToCloudinary(file) {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('upload_preset', cloudinaryConfig.uploadPreset);
+    formData.append('cloud_name', cloudinaryConfig.cloudName);
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudinaryConfig.cloudName}/image/upload`, {
+      method: 'POST',
+      body: formData
+    });
+    const data = await res.json();
+    return data.secure_url;
+  }
+
+  // ── SAVE PRODUCT ──
+  document.getElementById('save-product-btn').addEventListener('click', async () => {
+    const msg = document.getElementById('product-form-msg');
+    const name = document.getElementById('pf-name').value.trim();
+    const category = document.getElementById('pf-category').value;
+    const price = parseFloat(document.getElementById('pf-price').value);
+    const originalPrice = parseFloat(document.getElementById('pf-original-price').value) || null;
+    const stock = parseInt(document.getElementById('pf-stock').value) || 0;
+    const rating = parseFloat(document.getElementById('pf-rating').value) || 0;
+    const reviewCount = parseInt(document.getElementById('pf-reviews').value) || 0;
+    const description = document.getElementById('pf-description').value.trim();
+    const customizable = document.getElementById('pf-customizable').checked;
+    const isNew = document.getElementById('pf-isnew').checked;
+    const colors = document.getElementById('pf-colors').value.split(',').map(c => c.trim()).filter(c => c);
+
+    if (!name || !category || !price) {
+      msg.style.color = '#dc2626';
+      msg.textContent = 'Please fill in name, category, and price.';
+      return;
+    }
+
+    msg.textContent = 'Uploading images...';
+
+    const imageUrls = [];
+    for (const img of uploadedImages) {
+      if (img.url) {
+        imageUrls.push(img.url);
+      } else if (img.file) {
+        try {
+          const url = await uploadToCloudinary(img.file);
+          imageUrls.push(url);
+        } catch (err) {
+          msg.style.color = '#dc2626';
+          msg.textContent = 'Image upload failed. Try again.';
+          return;
+        }
+      }
+    }
+
+    const productData = {
+      name, category, price, stock, rating, reviewCount,
+      description, customizable, isNew, colors,
+      images: imageUrls,
+      image: imageUrls[0] || '',
+      ...(originalPrice && { originalPrice }),
+    };
+
+    try {
+      msg.textContent = 'Saving product...';
+      if (editingProductId) {
+        await updateDoc(doc(db, 'products', editingProductId), productData);
+        msg.style.color = '#16a34a';
+        msg.textContent = 'Product updated!';
+      } else {
+        await addDoc(collection(db, 'products'), productData);
+        msg.style.color = '#16a34a';
+        msg.textContent = 'Product added!';
+      }
+      loadProducts();
+      setTimeout(() => {
+        document.getElementById('product-form-card').style.display = 'none';
+        editingProductId = null;
+        uploadedImages = [];
+      }, 1500);
+    } catch (err) {
+      msg.style.color = '#dc2626';
+      msg.textContent = 'Failed to save product.';
+    }
+  });
+
+  // ── EDIT PRODUCT ──
+  window.editProduct = async (id) => {
+    const docSnap = await getDocs(collection(db, 'products'));
+    let product = null;
+    docSnap.forEach(d => { if (d.id === id) product = { id: d.id, ...d.data() }; });
+    if (!product) return;
+
+    editingProductId = id;
+    uploadedImages = (product.images || []).map(url => ({ url, preview: url, file: null, uploaded: true }));
+
+    document.getElementById('product-form-title').textContent = 'Edit Product';
+    document.getElementById('pf-name').value = product.name || '';
+    document.getElementById('pf-category').value = product.category || '';
+    document.getElementById('pf-price').value = product.price || '';
+    document.getElementById('pf-original-price').value = product.originalPrice || '';
+    document.getElementById('pf-stock').value = product.stock || '';
+    document.getElementById('pf-rating').value = product.rating || '';
+    document.getElementById('pf-reviews').value = product.reviewCount || '';
+    document.getElementById('pf-description').value = product.description || '';
+    document.getElementById('pf-customizable').checked = product.customizable || false;
+    document.getElementById('pf-isnew').checked = product.isNew || false;
+    document.getElementById('pf-colors').value = (product.colors || []).join(', ');
+    document.getElementById('product-form-card').style.display = 'block';
+    document.getElementById('product-form-msg').textContent = '';
+    renderImagePreviews();
+    document.getElementById('product-form-card').scrollIntoView({ behavior: 'smooth' });
+  };
+
+  // ── DELETE PRODUCT ──
+  window.deleteProduct = async (id) => {
+    if (!confirm('Delete this product?')) return;
+    try {
+      await deleteDoc(doc(db, 'products', id));
+      loadProducts();
+    } catch (err) {
+      alert('Failed to delete.');
+    }
+  };
+</script>
+</body>
+</html>

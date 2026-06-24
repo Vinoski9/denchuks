@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── LIGHT THEME (default) ── */
+:root {
+  --color-bg: #ffffff;
+  --color-bg-soft: #f5f5f5;
+  --color-bg-card: #efefef;
+  --color-text: #0a0a0a;
+  --color-text-muted: #666666;
+  --color-border: #e0e0e0;
+  --color-amber: #D97B2A;
+  --color-amber-light: #F0A050;
+  --color-amber-dim: #f5e6d3;
+  --color-white: #ffffff;
+  --color-black: #0a0a0a;
+}
+
+
+/* ── BASE STYLES ── */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ── ANNOUNCEMENT BAR ── */
+.announcement-bar {
+  width: 100%;
+  background-color: var(--color-amber);
+  color: var(--color-white);
+  text-align: center;
+  padding: 0.6rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  position: relative;
+  z-index: 1001;
+}
+
+.announcement-bar span {
+  opacity: 0.85;
+}
+
+/* ── ORDERS PAGE ── */
+.orders-section {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.order-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.order-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.order-card__id {
+  font-size: 0.95rem;
+}
+
+.order-card__date {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+.order-card__items {
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.75rem 0;
+  margin-bottom: 1rem;
+}
+
+.order-card__item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  padding: 4px 0;
+  color: var(--color-text-muted);
+}
+
+.order-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-card__total {
+  font-size: 0.95rem;
+}
+
+/* ── SETTINGS PAGE ── */
+.settings-section {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.settings-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.settings-card h3 {
+  margin-bottom: 1.25rem;
+  font-size: 1.1rem;
+}
+
+.settings__msg {
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+  min-height: 1.2em;
+}
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: var(--color-text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ── STATUS BADGES ── */
+.status--delivered { background: #d4edda; color: #155724; }
+.status--processing { background: #fff3cd; color: #856404; }
+.status--shipped { background: #cce5ff; color: #004085; }
+.status--cancelled { background: #f8d7da; color: #721c24; }
+
+.page-header {
+  text-align: center;
+}

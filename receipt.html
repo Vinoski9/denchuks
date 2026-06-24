@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <title>Order Receipt — Denchuks Global Enterprise</title>
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/checkout.css" />
+  <style>
+    .receipt-page {
+      max-width: 680px;
+      margin: 2rem auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    .receipt-page__header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .receipt-page__icon {
+      font-size: 3.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .receipt-page__title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--color-text);
+      margin-bottom: 0.4rem;
+    }
+
+    .receipt-page__subtitle {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    .receipt-brand {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px dashed var(--color-border);
+    }
+
+    .receipt-brand__name {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--color-amber);
+    }
+
+    .receipt-brand__tagline {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    .receipt-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    .receipt-meta strong {
+      color: var(--color-text);
+    }
+
+    .receipt-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .receipt-actions .btn {
+      width: 100%;
+      text-align: center;
+    }
+
+    .receipt-print-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin-top: 1rem;
+    }
+
+    @media print {
+      .navbar, .announcement-bar, .receipt-actions, .receipt-print-note, footer { display: none; }
+      body { background: white; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="announcement-bar">
+  🚚 Free delivery nationwide on all orders of <strong>₦200,000</strong> and above
+</div>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <div class="navbar__logo">
+    <a href="../index.html">Denchuks</a>
+  </div>
+  <ul class="navbar__links">
+    <li><a href="catalog.html">Shop</a></li>
+    <li><a href="tracker.html">Track Order</a></li>
+    <li><a href="cart.html" class="navbar__cart">
+      <span class="material-symbols-outlined">shopping_cart</span>
+      <span id="cart-count">0</span>
+    </a></li>
+  </ul>
+  <div class="navbar__right">
+    <div class="navbar__user" id="navbar-user">
+      <button class="btn btn--outline btn--sm" id="open-signin-btn">Sign In</button>
+    </div>
+    
+    <button class="navbar__hamburger" id="hamburger-btn">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── SIDE NAV ── -->
+<div class="sidenav-overlay" id="sidenav-overlay"></div>
+<div class="sidenav" id="sidenav">
+  <div class="sidenav__header">
+    <span class="sidenav__logo">Denchuks</span>
+    <button class="sidenav__close" id="sidenav-close">✕</button>
+  </div>
+  <p class="sidenav__tagline">From Identity to Impact</p>
+  <ul class="sidenav__links">
+    <li><a href="catalog.html"><span class="material-symbols-outlined">storefront</span> Shop</a></li>
+    <li><a href="cart.html"><span class="material-symbols-outlined">shopping_cart</span> Cart <span class="sidenav__cart-count" id="sidenav-cart-count">0</span></a></li>
+    <li><a href="tracker.html"><span class="material-symbols-outlined">package_2</span> Track Order</a></li>
+    <li class="sidenav__signed-in-only" style="display:none;"><a href="orders.html"><span class="material-symbols-outlined">receipt_long</span> My Orders</a></li>
+    <li class="sidenav__signed-in-only" style="display:none;"><a href="settings.html"><span class="material-symbols-outlined">settings</span> Settings</a></li>
+  </ul>
+  <div class="sidenav__divider"></div>
+  <div class="sidenav__auth" id="sidenav-auth">
+    <button class="btn btn--primary sidenav__signin-btn" id="sidenav-signin-btn">Sign In</button>
+  </div>
+  <div class="sidenav__divider"></div>
+  <div class="sidenav__theme">
+    <span>Theme</span>
+    <button id="sidenav-theme-toggle" class="navbar__theme-btn">
+      <span class="material-symbols-outlined">dark_mode</span>
+    </button>
+  </div>
+  <div class="sidenav__socials">
+    <a href="https://wa.me/2348000000000" target="_blank" class="sidenav__social-btn">WhatsApp</a>
+    <a href="#" class="sidenav__social-btn">Instagram</a>
+  </div>
+  <p class="sidenav__footer-note">&copy; 2025 Denchuks Global Enterprise</p>
+</div>
+
+<!-- ── MODAL OVERLAY ── -->
+<div class="modal-overlay" id="modal-overlay"></div>
+
+<!-- SIGN IN MODAL -->
+<div class="modal" id="signin-modal">
+  <div class="modal__header">
+    <h2>Sign In</h2>
+    <button class="modal__close" id="close-signin">✕</button>
+  </div>
+  <div class="form-group">
+    <label>Email Address</label>
+    <input type="email" id="signin-email" placeholder="your@email.com" />
+  </div>
+  <div class="form-group">
+    <label>Password</label>
+    <input type="password" id="signin-password" placeholder="Your password" />
+  </div>
+  <p class="modal__error" id="signin-error"></p>
+  <button class="btn btn--primary modal__submit" id="signin-btn">Sign In</button>
+  <p class="modal__switch"><a href="#" id="forgot-password-link">Forgot Password?</a></p>
+  <p class="modal__switch">Don't have an account? <a href="#" id="go-to-signup">Sign Up</a></p>
+</div>
+
+<!-- SIGN UP MODAL -->
+<div class="modal" id="signup-modal">
+  <div class="modal__header">
+    <h2>Create Account</h2>
+    <button class="modal__close" id="close-signup">✕</button>
+  </div>
+  <div class="form-group">
+    <label>Full Name</label>
+    <input type="text" id="signup-name" placeholder="Your full name" />
+  </div>
+  <div class="form-group">
+    <label>Email Address</label>
+    <input type="email" id="signup-email" placeholder="your@email.com" />
+  </div>
+  <div class="form-group">
+    <label>Phone Number</label>
+    <input type="tel" id="signup-phone" placeholder="e.g. 08012345678" />
+  </div>
+  <div class="form-group">
+    <label>Password</label>
+    <input type="password" id="signup-password" placeholder="Create a password" />
+  </div>
+  <p class="modal__error" id="signup-error"></p>
+  <button class="btn btn--primary modal__submit" id="signup-btn">Create Account</button>
+  <p class="modal__switch">Already have an account? <a href="#" id="go-to-signin">Sign In</a></p>
+</div>
+
+<!-- FORGOT PASSWORD MODAL -->
+<div class="modal" id="forgot-modal">
+  <div class="modal__header">
+    <h2>Reset Password</h2>
+    <button class="modal__close" id="close-forgot">✕</button>
+  </div>
+  <p class="modal__desc">Enter your email and we'll send you a reset link.</p>
+  <div class="form-group">
+    <label>Email Address</label>
+    <input type="email" id="forgot-email" placeholder="your@email.com" />
+  </div>
+  <p class="modal__error" id="forgot-error"></p>
+  <p class="modal__success" id="forgot-success"></p>
+  <button class="btn btn--primary modal__submit" id="forgot-btn">Send Reset Link</button>
+  <p class="modal__switch">Remember it? <a href="#" id="go-to-signin-from-forgot">Sign In</a></p>
+</div>
+
+<!-- ── RECEIPT PAGE ── -->
+<div class="receipt-page" id="receipt-container">
+  <p class="loading-text" style="text-align:center;padding:4rem">Loading receipt...</p>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <h3>Denchuks</h3>
+      <p>From identity to impact — one bag at a time.</p>
+    </div>
+    <div class="footer__links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="catalog.html">Shop</a></li>
+        <li><a href="tracker.html">Track Order</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+    </div>
+    <div class="footer__contact">
+      <h4>Contact</h4>
+      <p>Orders & enquiries via WhatsApp</p>
+      <a href="https://wa.me/2349066000980" class="btn btn--outline btn--sm">Chat Us</a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <p>&copy; 2025 Denchuks Global Enterprise. All rights reserved.</p>
+  </div>
+</footer>
+
+<script type="module" src="../js/firebase.js"></script>
+<script type="module" src="../js/cart.js"></script>
+<script type="module" src="../js/ui.js"></script>
+<script type="module" src="../js/receipt.js"></script>
+</body>
+</html>
